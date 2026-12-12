@@ -3,7 +3,7 @@
 # use build args in the docker build command with --build-arg="BUILDARG=true"
 ARG USE_CUDA=false
 ARG USE_OLLAMA=false
-ARG USE_SLIM=false
+ARG USE_SLIM=true
 ARG USE_PERMISSION_HARDENING=false
 # Tested with cu117 for CUDA 11 and cu121 for CUDA 12 (default)
 ARG USE_CUDA_VER=cu128
@@ -212,5 +212,15 @@ USER $UID:$GID
 ARG BUILD_HASH
 ENV WEBUI_BUILD_VERSION=${BUILD_HASH}
 ENV DOCKER=true
+
+# Runtime resource optimization
+ENV UVICORN_WORKERS=1 \
+    AUDIO_STT_ENGINE=web \
+    RAG_EMBEDDING_ENGINE=openai \
+    RAG_RERANKING_MODEL_AUTO_UPDATE=false \
+    RAG_EMBEDDING_MODEL_AUTO_UPDATE=false \
+    WHISPER_MODEL_AUTO_UPDATE=false \
+    ENABLE_MEMORIES=false \
+    BYPASS_EMBEDDING_AND_RETRIEVAL=true
 
 CMD [ "bash", "start.sh"]
