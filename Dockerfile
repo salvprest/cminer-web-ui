@@ -168,7 +168,8 @@ RUN set -e; \
 # CUSTOM ADDITION: Install extra packages
 # ==========================================
 COPY --chown=$UID:$GID custom-requirements.txt ./custom-requirements.txt
-RUN pip3 install -r custom-requirements.txt
+RUN uv pip install --system --no-cache-dir -r requirements.txt -r custom-requirements.txt
+#RUN pip3 install -r custom-requirements.txt
 #RUN pip3 install --no-cache-dir -r custom-requirements.txt
 # ==========================================
 
